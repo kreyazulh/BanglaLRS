@@ -8,6 +8,25 @@ Each component has its own dependencies. Install the corresponding `requirements
   <img src="pipeline.png" alt="BanglaLRS pipeline" width="100%">
 </p>
 
+## Pretrained Model
+
+The trained BanglaLRS-Base checkpoint is available on Hugging Face: [reyazul/BanglaLRS-Base](https://huggingface.co/reyazul/BanglaLRS-Base). You can use it to run decoding directly without training.
+
+```bash
+pip install -U huggingface_hub
+
+cd auto_avsr
+hf download reyazul/BanglaLRS-Base last-v1.ckpt bn_tokens.json --local-dir exp_bn
+
+python bn_decode.py \
+  --ckpt exp_bn/last-v1.ckpt \
+  --manifest data/splits/test.jsonl \
+  --token-list exp_bn/bn_tokens.json \
+  --beam-size 20
+```
+
+Input videos still need to go through steps 1 and 2 below (transcription, mouth ROI generation, and splits) so that the manifest points to valid ROI files.
+
 ## Folder Layout
 
 - `banglavsr-data/`: video extraction and transcript generation
@@ -84,6 +103,19 @@ python bn_decode.py \
 
 ## Notes
 
-- Large media files, generated output directories, and model checkpoints are intentionally excluded from this repository.
+- Large media files and generated output directories are intentionally excluded from this repository. The trained checkpoint is hosted separately on [Hugging Face](https://huggingface.co/reyazul/BanglaLRS-Base).
 - This repository is provided as a **reproducible code bundle**, rather than a complete archive of the BanglaLRS dataset.
 - Paths shown above correspond to the original development environment and may need to be adjusted for a local installation.
+
+## Citation
+
+If you use BanglaLRS or this code, please cite:
+
+```bibtex
+@inproceedings{hasan2027banglalrs,
+  title     = {BanglaLRS: A Continuous, Open-Vocabulary Benchmark for Bangla Visual Speech Recognition},
+  author    = {Hasan, Kazi Reyazul and Haider, Chowdhury Mohammad Rakin and Islam, A. B. M. Alim Al},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}
+```
