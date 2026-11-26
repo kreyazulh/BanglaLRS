@@ -119,3 +119,7 @@ If you use BanglaLRS or this code, please cite:
   year      = {2027}
 }
 ```
+
+## Contact
+
+If you face any issues running the code or need access to the contents, feel free to reach out at [kazireyazulhasan@gmail.com](mailto:kazireyazulhasan@gmail.com).
