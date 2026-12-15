@@ -4,6 +4,8 @@ This repository contains the code, configuration files, and metadata required to
 
 Each component has its own dependencies. Install the corresponding `requirements.txt` files and use separate virtual environments to avoid dependency conflicts.
 
+> **Update (15/12/2026):** The dataset split details are now available [here](https://drive.google.com/drive/folders/18I1-PcO9r92UFMHimA6vqkGcuYayhcf1).
+
 <p align="center">
   <img src="pipeline.png" alt="BanglaLRS pipeline" width="100%">
 </p>
